@@ -245,15 +245,15 @@
     }
 
     .auth-content {
-        @apply grow px-5 pb-10 pt-8;
+        @apply grow px-5 pb-10;
     }
 
     .auth-brand-block {
-        @apply mt-2 items-center;
+        @apply relative items-center overflow-hidden pb-2 pt-8;
     }
 
     .auth-logo-wrap {
-        @apply mb-7 flex-row items-center gap-3;
+        @apply mb-5 flex-row items-center gap-3;
     }
 
     .auth-logo-mark {
@@ -277,11 +277,11 @@
     }
 
     .auth-subtitle {
-        @apply mt-2 max-w-[320px] text-center text-base font-sans-medium text-muted-foreground;
+        @apply mt-2 text-center text-base font-sans-medium text-muted-foreground;
     }
 
     .auth-card {
-        @apply mt-8 rounded-3xl border border-border bg-card p-5;
+        @apply mt-6 rounded-3xl border border-border bg-card p-5;
     }
 
     .auth-form {
@@ -313,7 +313,7 @@
     }
 
     .auth-button {
-        @apply mt-1 items-center rounded-2xl bg-accent py-4;
+        @apply items-center rounded-2xl bg-accent py-4;
     }
 
     .auth-button-disabled {
@@ -321,7 +321,7 @@
     }
 
     .auth-button-text {
-        @apply text-base font-sans-bold text-primary;
+        @apply text-base font-sans-bold text-background;
     }
 
     .auth-secondary-button {
@@ -345,7 +345,7 @@
     }
 
     .auth-link-row {
-        @apply mt-5 flex-row items-center justify-center gap-1;
+        @apply flex-row items-center justify-center gap-1;
     }
 
     .auth-link-copy {
