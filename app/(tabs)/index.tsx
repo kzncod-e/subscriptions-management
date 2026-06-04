@@ -1,5 +1,5 @@
 import "@/global.css";
-import { Link } from "expo-router";
+
 import { FlatList, Image, Text, View } from "react-native";
 import { styled } from "nativewind";
 
@@ -19,11 +19,21 @@ import UpcomingSubscriptionCard from "../components/upcomingSubscriptiomCard";
 
 import SubscriptionCard from "../components/SubscriptionCard";
 import { useState } from "react";
+import { useUser } from "@clerk/expo";
+import { getDisplayNameFromEmail } from "@/lib/auth";
 const SafeAreaView = styled(RnSafeAreaView);
 export default function App() {
   const [expandedSubscriptionId, setExpandedSubscriptionId] = useState<
     string | null
   >(null);
+  const { user } = useUser();
+
+  const userName =
+    user?.firstName ||
+    user?.fullName ||
+    getDisplayNameFromEmail(user?.primaryEmailAddress?.emailAddress) ||
+    HOME_USER.name;
+
   return (
     <SafeAreaView className="flex-1 p-5 bg-background">
       <FlatList
@@ -32,7 +42,7 @@ export default function App() {
             <View className="home-header">
               <View className="home-user">
                 <Image className="home-avatar" source={images.avatar} />
-                <Text className="home-user-name">{HOME_USER.name}</Text>
+                <Text className="home-user-name">{userName}</Text>
               </View>
               <Image className="home-add-icon" source={icons.add} />
             </View>
@@ -40,7 +50,7 @@ export default function App() {
               <Text className="home-balance-label">Balance</Text>
               <View className="home-balance-row">
                 <Text className="home-balance-amount">
-                  {formatCurrency(HOME_BALANCE.amount)}r
+                  {formatCurrency(HOME_BALANCE.amount)}
                 </Text>
                 <Text className="home-balance-date">
                   {dayjs(HOME_BALANCE.nextRenewalDate).format("MM/DD")}

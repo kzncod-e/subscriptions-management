@@ -1,7 +1,7 @@
 import { tabs } from "@/constants/data";
 import { Tabs } from "expo-router";
 
-import clsx from "clsx";
+import { clsx } from "clsx";
 
 import { View, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -54,7 +54,6 @@ const TabsLayout = () => {
           }}
         />
       ))}
-      r
     </Tabs>
   );
 };
